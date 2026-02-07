@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Lidiya 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  font-family: "Segoe UI", sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+.box{
+  background:rgba(255,255,255,0.18);
+  padding:28px;
+  border-radius:20px;
+  width:90%;
+  max-width:400px;
+}
+
+button{
+  padding:12px 26px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  margin:10px;
+}
+
+.yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+.no{
+  background:white;
+  color:#ff4d6d;
+}
+
+.hidden{display:none;}
+
+.ring{font-size:70px;}
+.heart{font-size:60px;}
+.couple{font-size:80px;margin-top:15px;}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 Tamil Romantic Instrumental -->
+<audio id="music" preload="auto">
+  <source src="https://cdn.pixabay.com/audio/2023/03/30/audio_3d59f4b41a.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCREEN 1 -->
+<div class="box" id="screen1">
+  <h1>Hey Lidiya 💖</h1>
+  <h2>Will you be my Valentine?</h2>
+  <button class="yes" onclick="firstYes()">Yes 💕</button>
+  <button class="no" id="no1">No 🙈</button>
+</div>
+
+<!-- LONG MESSAGE -->
+<div class="box hidden" id="screenMsg">
+  <p>
+    From the moment you came into my life, everything felt warmer.
+    Your smile feels like home, and your presence calms my chaos.
+    <br><br>
+    I don’t want just moments with you —
+    I want a lifetime of laughs, silence, dreams, and love.
+    <br><br>
+    Lidiya, I choose you — today and always 💖
+  </p>
+  <button class="yes" onclick="toSecond()">Continue 💫</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="box hidden" id="screen2">
+  <h2>Be mine…<br>today, tomorrow, and always? 💖</h2>
+  <button class="yes" onclick="finalYes()">Yes 💍</button>
+  <button class="no" id="no2">No 🙈</button>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="box hidden" id="screen3">
+  <div class="ring">💍</div>
+  <div class="heart">❤️</div>
+  <div class="couple">👩‍❤️‍👨</div>
+  <h2>Forever starts now 💞</h2>
+  <p>I choose you, Lidiya. Always.</p>
+</div>
+
+<script>
+const music = document.getElementById("music");
+
+/* 🎵 Audio – guaranteed */
+function firstYes(){
+  music.play();  // must be directly on click
+  screen1.classList.add("hidden");
+  screenMsg.classList.remove("hidden");
+}
+
+function toSecond(){
+  screenMsg.classList.add("hidden");
+  screen2.classList.remove("hidden");
+}
+
+function finalYes(){
+  screen2.classList.add("hidden");
+  screen3.classList.remove("hidden");
+}
+
+/* 🏃 NO button run-away (safe, no disappear) */
+function makeRun(btn){
+  btn.addEventListener("pointerdown", ()=>{
+    const x = Math.random()*160 - 80;
+    const y = Math.random()*160 - 80;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+}
+
+makeRun(document.getElementById("no1"));
+makeRun(document.getElementById("no2"));
+</script>
+
+</body>
+</html>
